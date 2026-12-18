@@ -1127,11 +1127,11 @@ function fmtDate(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-const SUBJECT_PALETTE = ["#6366f1", "#06b6d4", "#f59e0b", "#10b981", "#ec4899", "#8b5cf6", "#ef4444", "#14b8a6", "#84cc16", "#f97316"];
 function subjectColor(subject) {
+    const palette = ["#6366f1", "#06b6d4", "#f59e0b", "#10b981", "#ec4899", "#8b5cf6", "#ef4444", "#14b8a6", "#84cc16", "#f97316"];
     let hash = 0;
     for (const ch of String(subject)) { hash = (hash * 31 + ch.charCodeAt(0)) >>> 0; }
-    return SUBJECT_PALETTE[hash % SUBJECT_PALETTE.length];
+    return palette[hash % palette.length];
 }
 
 function populateSubjectFilter() {
