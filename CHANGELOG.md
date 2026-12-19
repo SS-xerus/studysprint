@@ -6,6 +6,20 @@ This file records meaningful changes to StudySprint.
 
 ---
 
+## 19 December 2026 — Layout, Extras and Search
+
+- Moved the Log Your Study Session form and Smart Alerts to the top of the Dashboard.
+- Added a 7-day streak calendar, a study streak card, an exam countdown and a motivation message.
+- Added subject emojis, a time-of-day greeting and a subject chart on the Dashboard.
+- Subject is now free text with suggestions. The History filter lists the subjects you have used.
+- Search now checks topic and subject. Added From/To date filters, a Clear filters button and a result count.
+- Alerts now say what to do next, and include weakest-subject and exam alerts.
+- Clearer error messages for wrong input (for example, "Please enter a valid number of minutes").
+- Fixed the date field going blank after saving, and improved the phone layout and buttons.
+- Added Load sample data and Clear all data buttons.
+
+---
+
 ## 18 December 2026 — Dashboard, Validation, Usability and Code Quality
 
 ### Added — Smart Alerts
