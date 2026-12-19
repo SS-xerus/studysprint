@@ -421,6 +421,14 @@ function updateGoalInsights() {
         goalMessage = "Set a weekly goal to track your progress.";
     }
 
+    // Nudges that use today's date and the goal
+    if (studySessions.length > 0 && !studySessions.some(function(s) { return s.date === fmtDate(new Date()); })) {
+        alerts.push("You haven't logged any study today. Even 20 minutes counts.");
+    }
+    if (weeklyGoal <= 0) {
+        alerts.push("Set a weekly study goal on the Goals page to get progress alerts.");
+    }
+
     // Show a positive message if there are no alerts
     if (alerts.length === 0) {
         alerts.push("You're on track. Keep going!");
@@ -558,7 +566,7 @@ studyForm.addEventListener("submit", async function(event) {
         !Number.isInteger(minutes) || minutes < 1 || minutes > 1440 ||
         !Number.isInteger(confidence) || confidence < 1 || confidence > 5) {
 
-        showToast("Please enter valid information.", "error");
+        showToast(validationMessage(subject, topic, minutes, confidence), "error");
         return;
     }
 
@@ -928,7 +936,7 @@ editForm.addEventListener("submit", async function(event) {
         confidence < 1 ||
         confidence > 5
     ) {
-        showToast("Please enter valid information.", "error");
+        showToast(validationMessage(subject, topic, minutes, confidence), "error");
         return;
     }
 
@@ -1298,3 +1306,15 @@ function updatePolish() {
 const _updateExtras = updateExtras;
 updateExtras = function() { _updateExtras(); updatePolish(); };
 updatePolish();
+
+
+function validationMessage(subject, topic, minutes, confidence) {
+    if (!subject) return "Please enter a subject.";
+    if (subject.length > 30) return "Subject must be 30 characters or fewer.";
+    if (!topic) return "Please enter a topic.";
+    if (topic.length > 100) return "Topic must be 100 characters or fewer.";
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) {
+        return "Please enter a valid number of minutes (a whole number from 1 to 1440).";
+    }
+    return "Please choose a confidence level from 1 to 5.";
+}
