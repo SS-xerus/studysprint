@@ -8,6 +8,21 @@ A study planner that shows where your study time goes and which subject needs at
 ## What it does
 Log a study session, see this week's progress, and get simple alerts that say what to do next. Everything is saved in your browser, so there is no login and no server.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](Assets/dashboard.png)
+![Dashboard - Additional View](Assets/dashboard2.png)
+![Dashboard - Smart Alerts](Assets/dashboard3.png)
+
+### Study History
+![Study History](Assets/studyhistory1.png)
+![Study History - Additional View](Assets/studyhistory2.png)
+
+### Goals
+![Study Goals](Assets/studygoals.png)
+![Study Goals - Additional View](Assets/studygoals2.png)
+
 ## The 6 required features
 | # | Feature | Where to find it |
 |---|---------|------------------|
