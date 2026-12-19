@@ -36,11 +36,13 @@
             <header class="topbar">
                 <div>
                     <h1>Dashboard</h1>
-                    <p>Welcome back! Ready to make progress?</p>
+                    <p><span id="greeting">Welcome back! Ready to make progress?</span></p>
                 </div>
 
                 <span class="date" id="current-date"></span>
             </header>
+
+            <div id="motivation" class="motivation"></div>
 
             <!-- Statistics -->
             <section class="stats-grid">
@@ -107,7 +109,7 @@
 
                     <!-- STUDY TIME -->
                     <div class="form-field">
-                        <label for="minutes">Study Time (minutes)</label>
+                        <label for="minutes">Minutes studied</label>
                         <input type="number" id="minutes"
                             min="1" max="1440" step="1"
                             placeholder="e.g. 60" required>
@@ -126,6 +128,7 @@
                         </select>
                     </div>
 
+                    <small class="hint">Confidence: 1 = I need more help, 5 = I feel very confident.</small>
                     <button type="submit">Save Study Session</button>
 
                 </form>
@@ -140,7 +143,13 @@
                 </div>
             </section>
 
-<!-- WEEKLY STUDY PROGRESS -->
+<!-- Streak calendar -->
+            <section class="content-card">
+                <h2>Your last 7 days 🔥</h2>
+                <div id="streak-calendar" class="streak-calendar"></div>
+            </section>
+
+            <!-- WEEKLY STUDY PROGRESS -->
             <section class="content-card">
                 <h2>This Week's Progress 📈</h2>
 
@@ -234,36 +243,33 @@
 
                     <!-- Subject Filter -->
                     <div class="form-field">
-                        <label for="history-subject-filter">Filter by Subject</label>
+                        <label for="history-subject-filter">Subject</label>
 
                         <select id="history-subject-filter"><option value="">All Subjects</option></select>
                     </div>
 
                     <!-- Topic Search -->
                     <div class="form-field">
-                        <label for="history-search">Search Topic</label>
+                        <label for="history-search">Search sessions</label>
 
-                        <input
-                            type="text"
-                            id="history-search"
-                            placeholder="Enter a topic..."
-                        >
+                        <input type="search" id="history-search" placeholder="🔍 Search topic or subject, e.g. Algebra" autocomplete="off">
                     </div>
 
                     <!-- Date Filter -->
                     <div class="form-field">
-                        <label for="history-date-filter">From date</label>
+                        <label for="history-date-filter">From</label>
 
                         <input
                             type="date"
                             id="history-date-filter"
                         >
                     </div>
-<div class="form-field"><label for="history-date-to">To date</label><input type="date" id="history-date-to"></div>
+<div class="form-field"><label for="history-date-to">To</label><input type="date" id="history-date-to"></div>
 <div class="form-field"><label>&nbsp;</label><button type="button" id="clear-filters">Clear filters</button></div>
 
                 </div>
 
+                <p id="history-count" class="hint" aria-live="polite"></p>
                 <div id="study-history">
                     <p>No study sessions yet. Add your first entry!</p>
                 </div>
@@ -366,7 +372,7 @@
             <input type="text" id="edit-topic"
                 maxlength="100" required>
 
-            <label for="edit-minutes">Study Time (minutes)</label>
+            <label for="edit-minutes">Minutes studied</label>
             <input type="number" id="edit-minutes"
                 min="1" max="1440" step="1" required>
 

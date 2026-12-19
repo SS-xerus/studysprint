@@ -673,3 +673,22 @@ button[data-action="delete"] { color: #b91c1c; border-color: #fecaca; }
     input, select { font-size: 16px; }
 }
 .chart-label { word-break: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-size: 11px; }
+
+
+/* ===== Search, labels, fun elements ===== */
+.history-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; align-items: end; }
+.history-filters .form-field:nth-child(2) { grid-column: 1 / -1; }
+.history-filters label, #study-form label, .modal label { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block; }
+input[type="search"] { width: 100%; }
+.hint { display: block; font-size: 13px; color: #64748b; margin: 6px 0 10px; }
+.motivation { background: linear-gradient(90deg, #eef2ff, #ecfeff); border: 1px solid #c7d2fe; color: #312e81; font-weight: 600; padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; }
+.streak-calendar { display: flex; justify-content: space-between; gap: 6px; }
+.cal-day { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+.cal-dot { width: 34px; height: 34px; border-radius: 50%; background: #e2e8f0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.cal-day.done .cal-dot { background: #10b981; }
+.cal-day.today .cal-dot { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.cal-name { font-size: 12px; color: #64748b; }
+.chart-emoji { font-size: 16px; margin-top: 6px; }
+@media (max-width: 600px) { #toast-container { top: auto; bottom: 12px; } }
+.history-filters select { width: 100%; }
+#exam-form input { width: 100%; }

@@ -227,6 +227,7 @@ function updateSubjectChart() {
                          style="height: ${height}%; background: ${subjectColor(subject)}">
                     </div>
                 </div>
+                <span class="chart-emoji">${subjectEmoji(subject)}</span>
                 <span class="chart-label">${escapeHTML(subject)}</span>
             </div>
         `;
@@ -621,6 +622,7 @@ function displaySessions() {
     const selectedSubject = subjectFilter.value;
     const selectedDate = dateFilter.value;
     const dateTo = document.getElementById("history-date-to").value;
+    document.getElementById("history-count").textContent = "";
 
     if (studySessions.length === 0) {
         historyElement.innerHTML =
@@ -635,7 +637,7 @@ function displaySessions() {
             selectedSubject === "" || session.subject === selectedSubject;
 
         const matchesTopic =
-            session.topic.toLowerCase().includes(searchTerm);
+            (session.topic + " " + session.subject).toLowerCase().includes(searchTerm);
 
         const matchesDate =
             (selectedDate === "" || session.date >= selectedDate) &&
@@ -643,6 +645,9 @@ function displaySessions() {
 
         return matchesSubject && matchesTopic && matchesDate;
     });
+
+    document.getElementById("history-count").textContent =
+        `Showing ${filteredSessions.length} of ${studySessions.length} sessions`;
 
     if (filteredSessions.length === 0) {
         historyElement.innerHTML =
@@ -659,7 +664,7 @@ function displaySessions() {
 
             return `
                 <div class="session-item">
-                    <h3>${escapeHTML(session.subject)} — ${escapeHTML(session.topic)}</h3>
+                    <h3>${subjectEmoji(session.subject)} ${escapeHTML(session.subject)} — ${escapeHTML(session.topic)}</h3>
                     <p>Date: ${(() => {
                         const [year, month, day] = session.date.split("-");
                         return `${day.padStart(2, "0")}/${month.padStart(2, "0")}/${year}`;
@@ -727,7 +732,7 @@ function displayRecentSessions() {
 
         return `
             <div class="session-item">
-                <h3>${escapeHTML(session.subject)} — ${escapeHTML(session.topic)}</h3>
+                <h3>${subjectEmoji(session.subject)} ${escapeHTML(session.subject)} — ${escapeHTML(session.topic)}</h3>
                 <p>Date: ${session.date.split("-").reverse().join("/")}</p>
                 <p>${session.minutes} minutes studied</p>
                 <p>Confidence: ${session.confidence}/5</p>
@@ -1244,3 +1249,52 @@ populateSubjectFilter();
 displaySessions();
 updateExtras();
 updateGoalInsights();
+
+
+// ==================================
+// POLISH: EMOJIS, GREETING, MOTIVATION, 7-DAY CALENDAR
+// ==================================
+function subjectEmoji(subject) {
+    const s = String(subject).toLowerCase();
+    const map = [["math", "📐"], ["physic", "⚛️"], ["chem", "🧪"], ["bio", "🧬"], ["english", "📖"],
+        ["bengali", "🗣️"], ["hindi", "🗣️"], ["computer", "💻"], ["histor", "🏛️"], ["geo", "🌍"], ["science", "🔬"]];
+    for (const pair of map) { if (s.includes(pair[0])) return pair[1]; }
+    return "📚";
+}
+
+function updatePolish() {
+    const hour = new Date().getHours();
+    const part = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    document.getElementById("greeting").textContent = part + "! Ready to make progress?";
+
+    const days = new Set(studySessions.map(function(s) { return s.date; }));
+    const streak = computeStreak();
+    const range = getLast7DaysRange();
+    let mins = 0;
+    studySessions.forEach(function(s) {
+        const d = new Date(s.date + "T00:00:00");
+        if (d >= range.start && d <= range.end) { mins += s.minutes; }
+    });
+
+    let msg;
+    if (studySessions.length === 0) { msg = "Log your first study session to get started 🚀"; }
+    else if (weeklyGoal > 0 && mins / 60 >= weeklyGoal) { msg = "You've reached this week's goal. Amazing work! 🎉"; }
+    else if (streak >= 2) { msg = `${streak} days in a row. Keep your streak alive! 🔥`; }
+    else if (days.has(fmtDate(new Date()))) { msg = "Great start today. Come back tomorrow to build a streak. 💪"; }
+    else { msg = "A short session today keeps your streak going. ✨"; }
+    document.getElementById("motivation").textContent = msg;
+
+    let html = "";
+    for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const done = days.has(fmtDate(d));
+        const name = d.toLocaleDateString("en-IN", { weekday: "short" });
+        html += `<div class="cal-day${done ? " done" : ""}${i === 0 ? " today" : ""}" aria-label="${name}: ${done ? "studied" : "no study"}">` +
+            `<span class="cal-dot">${done ? "✓" : ""}</span><span class="cal-name">${name}</span></div>`;
+    }
+    document.getElementById("streak-calendar").innerHTML = html;
+}
+
+const _updateExtras = updateExtras;
+updateExtras = function() { _updateExtras(); updatePolish(); };
+updatePolish();
