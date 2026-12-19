@@ -2,7 +2,7 @@
 
 A study planner that shows where your study time goes and which subject needs attention. Built for the Education track of Ignite AI Buildathon (IAIB) 2026.
 
-**Live app:** (https://ss-xerus.github.io/studysprint/)
+**Live app:** https://ss-xerus.github.io/studysprint/
 **Demo video:** PASTE-YOUR-VIDEO-LINK-HERE
 
 ## What it does
