@@ -134,12 +134,13 @@ function updateGoalProgress() {
     const studiedHours = totalMinutes / 60;
 
     // Update Dashboard weekly hours
-    dashboardHours.textContent =
-        `${studiedHours.toFixed(1)} / ${weeklyGoal} hrs`;
+    dashboardHours.textContent = weeklyGoal > 0
+        ? `${studiedHours.toFixed(1)} / ${weeklyGoal} hrs`
+        : `${studiedHours.toFixed(1)} hrs this week`;
 
     if (weeklyGoal <= 0) {
 
-        progressText.textContent = "0 / 0 hours completed";
+        progressText.textContent = `${studiedHours.toFixed(1)} hours studied (no goal set)`;
         progressFill.style.width = "0%";
         remainingText.textContent = "Set a weekly goal to get started!";
 
@@ -750,7 +751,7 @@ function updateDashboard() {
 
         // Update weekly goal
     document.getElementById("weekly-goal").textContent =
-        weeklyGoal + " hrs";
+        weeklyGoal > 0 ? weeklyGoal + " hrs" : "Not set";
 
     // Calculate total study minutes
     const totalMinutes = studySessions.reduce(function(total, session) {

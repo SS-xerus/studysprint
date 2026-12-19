@@ -649,3 +649,27 @@ body {
 .footer-note { text-align: center; font-size: 13px; color: #64748b; margin: 24px 0 8px; }
 #exam-form { margin-top: 12px; }
 #load-sample, #clear-all { margin-right: 8px; margin-top: 8px; }
+
+
+/* ===== UI polish ===== */
+button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1e293b; cursor: pointer; }
+button:hover { background: #f1f5f9; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+button[data-action="edit"] { color: #2563eb; border-color: #bfdbfe; }
+button[data-action="delete"] { color: #b91c1c; border-color: #fecaca; }
+.stats-grid { grid-template-columns: repeat(3, 1fr); }
+.session-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #f8fafc; }
+.session-item h3 { margin: 0 0 6px; font-size: 16px; }
+.session-item p { margin: 2px 0; font-size: 14px; color: #475569; }
+.session-item button { margin: 10px 8px 0 0; }
+#exam-form { align-items: end; }
+#subject-chart { gap: 8px; }
+.chart-column { flex: 1; min-width: 44px; }
+.chart-label { word-break: break-word; font-size: 12px; }
+@media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .chart-bar-area { width: 28px; }
+    input, select, button { min-height: 44px; }
+    input, select { font-size: 16px; }
+}
+.chart-label { word-break: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-size: 11px; }
