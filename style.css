@@ -692,3 +692,8 @@ input[type="search"] { width: 100%; }
 @media (max-width: 600px) { #toast-container { top: auto; bottom: 12px; } }
 .history-filters select { width: 100%; }
 #exam-form input { width: 100%; }
+
+/* Goals page form */
+#goal-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#goal-form label { font-weight: 600; color: #334155; }
+#goal-hours { width: 120px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
