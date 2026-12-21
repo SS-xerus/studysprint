@@ -3,8 +3,7 @@
 A study planner that shows where your study time goes and which subject needs attention. Built for the Education track of Ignite AI Buildathon (IAIB) 2026.
 
 **Live app:** https://ss-xerus.github.io/studysprint/
-**Demo video:** PASTE-YOUR-VIDEO-LINK-HERE
-
+**Demo video:** https://youtu.be/Gmj0QJ35XK4
 ## The problem
 Students rarely know where their study time goes, or which subject they are ignoring. StudySprint lets a student log sessions, see weekly progress, and get simple alerts about what to do next.
 
